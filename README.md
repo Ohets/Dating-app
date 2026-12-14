@@ -1,0 +1,32 @@
+<div align="center">
+<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+</div>
+
+# Run and deploy your AI Studio app
+
+This contains everything you need to run your app locally.
+
+View your app in AI Studio: https://ai.studio/apps/42ffed94-fbfe-44cf-bd37-0999912a0e65
+
+## Run Locally
+
+**Prerequisites:**  [Android Studio](https://developer.android.com/studio)
+
+
+1. Open Android Studio
+2. Select **Open** and choose the directory containing this project
+3. Allow Android Studio to fix any incompatibilities as it imports the project.
+4. Create a file named `.env` in the project directory and set `GEMINI_API_KEY` in that file to your Gemini API key (see `.env.example` for an example)
+5. Remove this line from the app's `build.gradle.kts` file: `signingConfig = signingConfigs.getByName("debugConfig")`
+6. Run the app on an emulator or physical device
+7. If you have already published your app in AI Studio, please [request upload key reset](https://support.google.com/googleplay/android-developer/answer/9842756#zippy=%2Crequest-an-upload-key-reset) in Google Play Console.
+
+## Build APK with GitHub Actions
+
+This project includes `.github/workflows/build-apk.yml`. Upload the complete project to a GitHub repository. GitHub Actions will build a debug APK on pushes to `main`/`master`, or when manually started from the Actions tab. Download the `FirstMove-debug-apk` artifact from the completed workflow run.
+
+## Firebase setup required for live accounts and chat
+
+The ZIP does not contain `google-services.json`. The APK can be compiled without it because the Google Services plugin is configured to warn when it is missing, but Google sign-in and Firestore will not work until the Android app is registered in the matching Firebase project, `google-services.json` is added to the `app/` directory, Google sign-in is enabled, and the required OAuth client configuration is present. Review Firestore security rules before allowing real users.
+
+The included APK workflow produces a debug build for testing, not a Play Store release build.

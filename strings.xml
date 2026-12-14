@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">FirstMove</string>
+    <string name="nav_discover">Entdecken</string>
+    <string name="nav_matches">Matches</string>
+    <string name="nav_profile">Profil</string>
+    <string name="onboarding_tagline">Wo Frauen den ersten Schritt machen.</string>
+    <string name="onboarding_subtitle">Echte Gespräche beginnen mit Mut. Nach einem Match hat die Frau 24 Stunden Zeit für die erste Nachricht.</string>
+    <string name="onboarding_cta">Profil erstellen</string>
+    <string name="field_name_label">Dein Vorname</string>
+    <string name="field_age_label">Alter</string>
+    <string name="field_city_label">Stadt</string>
+    <string name="field_job_label">Beruf / Studium</string>
+    <string name="field_bio_label">Über dich</string>
+    <string name="gender_label">Ich bin …</string>
+    <string name="preference_label">Ich möchte kennenlernen …</string>
+    <string name="discover_empty_title">Alle Profile entdeckt!</string>
+    <string name="discover_empty_subtitle">Du hast dir alle verfügbaren Personen in deiner Nähe angesehen. Schau später wieder vorbei oder setze den Stapel im Profil zurück.</string>
+    <string name="discover_reset_deck">Stapel neu mischen</string>
+    <string name="match_banner_title">Es ist ein Match!</string>
+    <string name="match_woman_turn">Du bist dran! Schreibe die erste Nachricht innerhalb von 24 Stunden.</string>
+    <string name="match_man_wait">Sie macht den ersten Schritt! Sobald sie schreibt, wird der Chat freigeschaltet.</string>
+    <string name="matches_queue_title">Neue Matches (24h-Timer)</string>
+    <string name="matches_chats_title">Aktive Chats</string>
+    <string name="matches_empty_title">Noch keine Matches</string>
+    <string name="matches_empty_subtitle">Entdecke Profile und verteile ein Like, um dein erstes Match zu bekommen.</string>
+    <string name="chat_locked_title">Warten auf den ersten Schritt</string>
+    <string name="chat_locked_body">Bei FirstMove schreiben Frauen nach einem Match immer zuerst. Sobald %1$s dir schreibt, kannst du direkt antworten.</string>
+    <string name="chat_icebreaker_header">Eisbrecher-Ideen für deinen ersten Schritt</string>
+    <string name="chat_input_placeholder">Schreibe eine Nachricht…</string>
+    <string name="chat_first_move_placeholder">Mach den ersten Schritt…</string>
+    <string name="profile_local_mode_notice">Cloud-Sync aktiv: Dein Profil, deine Matches und Chats werden sicher in Firebase Cloud Firestore gespeichert.</string>
+</resources>
