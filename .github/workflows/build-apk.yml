@@ -1,3 +1,4 @@
+# Builds the Android project contained in the uploaded ZIP archive.
 name: Build FirstMove Android APK
 
 on:
