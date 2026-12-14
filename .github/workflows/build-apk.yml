@@ -48,6 +48,18 @@ jobs:
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
           chmod +x "$PROJECT_DIR/gradlew"
 
+      - name: Inspect Google sign-in implementation
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          echo "=== Android source files ==="
+          find . -type f \\( -name '*.kt' -o -name '*.java' \\) -not -path './.gradle/*' | sort
+          echo "=== Google sign-in code references ==="
+          grep -RniE 'GoogleSignIn|GoogleAuthProvider|GetGoogleIdOption|CredentialManager|signInWithCredential|ActivityResult|onActivityResult|google-services' app/src --include='*.kt' --include='*.java' --include='*.xml' 2>/dev/null | head -240 || true
+          echo "=== Firebase configuration files ==="
+          find . -name 'google-services.json' -o -name 'firebase*.xml'
+          echo "=== Manifest ==="
+          sed -n '1,240p' app/src/main/AndroidManifest.xml 2>/dev/null || true
+
       - name: Build debug APK
         working-directory: ${{ env.PROJECT_DIR }}
         run: ./gradlew --no-daemon assembleDebug
