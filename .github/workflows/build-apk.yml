@@ -59,6 +59,25 @@ jobs:
           find . -name 'google-services.json' -o -name 'firebase*.xml'
           echo "=== Manifest ==="
           sed -n '1,240p' app/src/main/AndroidManifest.xml 2>/dev/null || true
+          echo "=== GoogleAuthHelper.kt ==="
+          sed -n '1,240p' app/src/main/java/com/example/ui/auth/GoogleAuthHelper.kt
+          echo "=== AuthScreen Google login callback ==="
+          sed -n '1,210p' app/src/main/java/com/example/ui/screens/AuthScreen.kt
+          echo "=== Gradle application ID and Firebase plugins ==="
+          grep -RniE 'applicationId|namespace|google-services|firebase-auth|play-services' --include='*.gradle' --include='*.gradle.kts' .
+          echo "=== google-services.json identifiers (secrets omitted) ==="
+          if [ -f app/google-services.json ]; then
+            python3 - <<'PY'
+import json
+d=json.load(open("app/google-services.json"))
+print("project_id:", d.get("project_info",{}).get("project_id"))
+print("project_number:", d.get("project_info",{}).get("project_number"))
+for c in d.get("client",[]):
+    print("package_name:", c.get("client_info",{}).get("android_client_info",{}).get("package_name"))
+    for o in c.get("oauth_client",[]):
+        print("oauth_client_type:", o.get("client_type"), "client_id_present:", bool(o.get("client_id")))
+PY
+          fi
 
       - name: Build debug APK
         working-directory: ${{ env.PROJECT_DIR }}
